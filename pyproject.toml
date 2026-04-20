@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toss-payments-cli"
+version = "0.1.0"
+description = "Minimal CLI for Toss Payments Core API (get-payment, cancel-payment)"
+readme = "README.md"
+authors = [{ name = "Chloe Park" }]
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = [
+  "requests>=2.28.0",
+]
+
+[project.scripts]
+toss-pay = "toss_payments_cli.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
